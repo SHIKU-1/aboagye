@@ -1,0 +1,83 @@
+/* ============================================================
+   style.css — Villa Aurum VR Experience
+============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0a; overflow: hidden; }
+
+/* ── Loading Screen ─────────────────────────────────────── */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1208 60%, #0d0d18 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+.loader-content { text-align: center; }
+.loader-logo {
+  font-family: 'Georgia', serif;
+  font-size: 3rem;
+  letter-spacing: 0.6rem;
+  color: #c9a84c;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 40px rgba(201,168,76,0.6);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { text-shadow: 0 0 30px rgba(201,168,76,0.4); }
+  50%       { text-shadow: 0 0 60px rgba(201,168,76,0.9); }
+}
+.loader-sub {
+  font-family: 'Georgia', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.35rem;
+  color: #777;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+.loader-bar {
+  width: 220px;
+  height: 2px;
+  background: #2a2a2a;
+  margin: 0 auto 1.8rem;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.loader-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #c9a84c, #f0d080);
+  animation: load 2.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  border-radius: 2px;
+}
+@keyframes load { to { width: 100%; } }
+.loader-hint {
+  font-size: 0.72rem;
+  color: #444;
+  letter-spacing: 0.12rem;
+}
+
+/* ── HUD ─────────────────────────────────────────────────── */
+#hud {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  gap: 16px;
+  pointer-events: none;
+}
+.hud-pill {
+  background: rgba(10,10,10,0.75);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: rgba(201,168,76,0.9);
+  font-family: 'Georgia', serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  backdrop-filter: blur(6px);
+}
